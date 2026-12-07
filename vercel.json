@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://freelance-unijio.onrender.com/api/:path*"
+      "destination": "https://unijio.onrender.com/api/:path*"
     },
     {
       "source": "/(.*)",
