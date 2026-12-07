@@ -1607,7 +1607,7 @@ details.card summary::-webkit-details-marker {
     grid-column: 1 / -1;
   }
   .site-footer__legal {
-    gap: 10px;
+    gap: 9px;
     font-size: 9px;
   }
 }
