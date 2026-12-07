@@ -1,5 +1,5 @@
 export function loadConfig() {
-  const { MONGODB_URI, JWT_SECRET } = process.env;
+  const { MONGODB_URI, JWT_SECRET, WEB_ORIGIN } = process.env;
   if (!MONGODB_URI)
     throw new Error("Set MONGODB_URI in server/.env before starting the API.");
   if (!JWT_SECRET || JWT_SECRET.length < 32)
@@ -12,11 +12,25 @@ export function loadConfig() {
     throw new Error("COOKIE_SAME_SITE must be lax, strict or none.");
 
   if (process.env.NODE_ENV === "production") {
-    for (const key of ["WEB_ORIGIN", "PUBLIC_URL"]) {
-      try {
-        new URL(process.env[key] || "");
-      } catch {
+    const productionUrls = {
+      WEB_ORIGIN: (WEB_ORIGIN || "")
+        .split(",")
+        .map((origin) => origin.trim())
+        .filter(Boolean),
+      PUBLIC_URL: [process.env.PUBLIC_URL || ""],
+    };
+    for (const [key, urls] of Object.entries(productionUrls)) {
+      if (!urls.length)
         throw new Error(`Set ${key} to the public website URL in server/.env.`);
+      for (const value of urls) {
+        try {
+          const url = new URL(value);
+          if (!["http:", "https:"].includes(url.protocol)) throw new Error();
+        } catch {
+          throw new Error(
+            `Set ${key} to the public website URL in server/.env.`,
+          );
+        }
       }
     }
   }

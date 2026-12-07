@@ -152,9 +152,12 @@ function AdminPage() {
     setError("");
     try {
       const socialLinks = Object.fromEntries(
-        Object.entries(settings.socialLinks || {}).filter(([, value]) =>
-          String(value || "").trim(),
-        ),
+        Object.entries({
+          ...settings.socialLinks,
+          x: settings.socialLinks?.x || settings.socialLinks?.twitter || "",
+        })
+          .filter(([key]) => key !== "twitter")
+          .filter(([, value]) => String(value || "").trim()),
       );
       const response = await api.patch("/settings", {
         ...settings,
@@ -1021,6 +1024,42 @@ function AdminPage() {
                           socialLinks: {
                             ...settings.socialLinks,
                             linkedin: e.target.value,
+                          },
+                        })
+                      }
+                    />
+                  </label>
+                  <label className="field">
+                    <span>YouTube URL</span>
+                    <input
+                      type="url"
+                      value={settings.socialLinks?.youtube || ""}
+                      onChange={(e) =>
+                        setSettings({
+                          ...settings,
+                          socialLinks: {
+                            ...settings.socialLinks,
+                            youtube: e.target.value,
+                          },
+                        })
+                      }
+                    />
+                  </label>
+                  <label className="field">
+                    <span>X (Twitter) URL</span>
+                    <input
+                      type="url"
+                      value={
+                        settings.socialLinks?.x ||
+                        settings.socialLinks?.twitter ||
+                        ""
+                      }
+                      onChange={(e) =>
+                        setSettings({
+                          ...settings,
+                          socialLinks: {
+                            ...settings.socialLinks,
+                            x: e.target.value,
                           },
                         })
                       }

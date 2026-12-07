@@ -99,7 +99,7 @@ export const enquiryDetails = (details = {}) =>
     .map(([key, value]) => ({ label: fieldLabel(key), value: displayValue(value) }))
     .filter(({ value }) => value !== "" && value.toLowerCase() !== "false");
 
-const productionWebsiteUrl = "https://freelance-unijio.vercel.app";
+const productionWebsiteUrl = "https://unijio.in";
 const localHosts = new Set(["localhost", "127.0.0.1", "0.0.0.0", "[::1]"]);
 
 export const resolveDashboardUrl = (publicUrl) => {

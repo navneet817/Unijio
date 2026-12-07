@@ -29,6 +29,14 @@ const navLink = `block py-3 text-sm text-[#aebdce] hover:text-white md:py-1.5 ${
 /* Bordered tap row on phones, plain text link on md and up */
 const contactRow = `flex min-h-[48px] items-center gap-3 rounded-lg border border-white/15 bg-white/5 px-3.5 py-3 text-sm font-medium text-white hover:border-white/40 md:min-h-0 md:border-0 md:bg-transparent md:px-0 md:py-1.5 md:font-normal md:text-[#aebdce] md:hover:text-white ${focus}`;
 const contactIcon = "shrink-0 text-[#cbdcff]";
+const socialLabels = {
+  facebook: "Facebook",
+  instagram: "Instagram",
+  linkedin: "LinkedIn",
+  twitter: "X (Twitter)",
+  x: "X (Twitter)",
+  youtube: "YouTube",
+};
 
 export default function Footer() {
   const settings = usePublicSettings();
@@ -112,7 +120,7 @@ export default function Footer() {
                   rel="noreferrer"
                   className={`inline-flex min-h-[44px] items-center rounded-full border border-white/15 bg-white/5 px-3.5 text-xs font-semibold capitalize text-[#cbdcff] hover:border-white/40 hover:text-white ${focus}`}
                 >
-                  {key.replace(/([A-Z])/g, " $1")}
+                  {socialLabels[key] || key.replace(/([A-Z])/g, " $1")}
                 </a>
               ))}
             </nav>
