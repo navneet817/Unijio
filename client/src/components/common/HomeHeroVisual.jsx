@@ -1,4 +1,4 @@
-import studentsHero from "../../assets/hero-students-banner.jpg";
+import studentsHero from "../../assets/hero-students.jpg";
 
 export default function HomeHeroVisual() {
   return (

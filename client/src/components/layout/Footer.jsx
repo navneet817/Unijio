@@ -6,22 +6,18 @@ import {
   MessageCircle,
   Phone,
 } from "lucide-react";
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaLinkedinIn,
+  FaXTwitter,
+  FaYoutube,
+} from "react-icons/fa6";
 import { getWhatsAppUrl } from "@unijio/contracts";
 import { Link } from "react-router-dom";
 import { services } from "../../data/services.js";
 import { usePublicSettings } from "../../hooks/usePublicSettings.js";
 
-/*
-  MOBILE-FIRST NOTES
-  - Unprefixed classes are for phones; md: (768px) and up rearrange.
-  - Phones: brand, then tap-friendly contact rows, then Explore and Services
-    side by side, then a compact legal bar.
-  - Desktop: four columns (brand, Contact, Explore, Services).
-
-  COLORS (from your original .site-footer CSS):
-    background #10233d, text #d9e2ed, muted text #aebdce,
-    link accent #cbdcff, divider white at ~10% opacity.
-*/
 const focus =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 const wrap = "mx-auto w-full max-w-6xl px-4 sm:px-6";
@@ -30,13 +26,13 @@ const navLink = `block py-3 text-sm text-[#aebdce] hover:text-white md:py-1.5 ${
 /* Bordered tap row on phones, plain text link on md and up */
 const contactRow = `flex min-h-[48px] items-center gap-3 rounded-lg border border-white/15 bg-white/5 px-3.5 py-3 text-sm font-medium text-white hover:border-white/40 md:min-h-0 md:border-0 md:bg-transparent md:px-0 md:py-1.5 md:font-normal md:text-[#aebdce] md:hover:text-white ${focus}`;
 const contactIcon = "shrink-0 text-[#cbdcff]";
-const socialLabels = {
-  facebook: "Facebook",
-  instagram: "Instagram",
-  linkedin: "LinkedIn",
-  twitter: "X (Twitter)",
-  x: "X (Twitter)",
-  youtube: "YouTube",
+const socialIcons = {
+  facebook: FaFacebookF,
+  instagram: FaInstagram,
+  linkedin: FaLinkedinIn,
+  twitter: FaXTwitter,
+  x: FaXTwitter,
+  youtube: FaYoutube,
 };
 
 export default function Footer() {
@@ -110,20 +106,31 @@ export default function Footer() {
           )}
 
           {socials.length > 0 && (
-            <nav className="mt-4 flex flex-wrap gap-2" aria-label="Social media">
-              {socials.map(([key, href]) => (
-                <a
-                  key={key}
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={`inline-flex min-h-[44px] items-center rounded-full border border-white/15 bg-white/5 px-3.5 text-xs font-semibold capitalize text-[#cbdcff] hover:border-white/40 hover:text-white ${focus}`}
-                >
-                  {socialLabels[key] || key.replace(/([A-Z])/g, " $1")}
-                </a>
-              ))}
-            </nav>
-          )}
+  <nav
+    className="mt-4 flex flex-wrap gap-3"
+    aria-label="Social media"
+  >
+    {socials.map(([key, href]) => {
+      const Icon = socialIcons[key.toLowerCase()];
+
+      if (!Icon) return null;
+
+      return (
+        <a
+          key={key}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={key}
+          title={key}
+          className={`grid size-10 place-items-center rounded-full border border-white/15 bg-white/5 text-[#cbdcff] transition-all hover:border-white/40 hover:bg-white/10 hover:text-white ${focus}`}
+        >
+          <Icon size={17} />
+        </a>
+      );
+    })}
+  </nav>
+)}
         </div>
 
         {/* Explore */}

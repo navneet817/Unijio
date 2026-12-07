@@ -1059,7 +1059,7 @@ function AdminPage() {
                     />
                   </label>
                   <label className="field">
-                    <span>X (Twitter) URL</span>
+                    <span>X URL</span>
                     <input
                       type="url"
                       value={
