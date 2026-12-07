@@ -16,6 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { api, errorMessage } from "../../lib/api.js";
+import { getWhatsAppUrl } from "@unijio/contracts";
 import {
   formatIndiaDate,
   formatIndiaDateTime,
@@ -147,6 +148,13 @@ function AdminPage() {
   };
   const saveSettings = async (event) => {
     event.preventDefault();
+    if (
+      settings.whatsappNumber?.trim() &&
+      !getWhatsAppUrl(settings.whatsappNumber)
+    ) {
+      setError("Enter a valid 10-digit Indian mobile number, optionally with +91.");
+      return;
+    }
     setSavingSettings(true);
     setSettingsSaved(false);
     setError("");
@@ -963,6 +971,10 @@ function AdminPage() {
                   <label className="field">
                     <span>WhatsApp number</span>
                     <input
+                      type="tel"
+                      inputMode="tel"
+                      autoComplete="tel-national"
+                      placeholder="+91 9876543210"
                       value={settings.whatsappNumber || ""}
                       onChange={(e) =>
                         setSettings({
@@ -971,6 +983,7 @@ function AdminPage() {
                         })
                       }
                     />
+                    <small>Enter 10 digits; the +91 country prefix is optional.</small>
                   </label>
                   <label className="field sm:col-span-2">
                     <span>Business address</span>

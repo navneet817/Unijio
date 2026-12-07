@@ -6,6 +6,7 @@ import {
   Phone,
   Send,
 } from "lucide-react";
+import { getWhatsAppUrl } from "@unijio/contracts";
 import PageHero from "../../components/common/PageHero.jsx";
 import { usePublicSettings } from "../../hooks/usePublicSettings.js";
 import { useEnquiryModal } from "../../contexts/EnquiryModalContext.jsx";
@@ -14,14 +15,12 @@ import { faqs } from "../../data/faqs.js";
 export default function ContactPage() {
   const settings = usePublicSettings();
   const { openEnquiry } = useEnquiryModal();
+  const whatsappLink = getWhatsAppUrl(settings.whatsappNumber);
   const hasContact =
     settings.businessEmail ||
     settings.businessPhone ||
     settings.address ||
-    settings.whatsappNumber;
-  const whatsappLink = settings.whatsappNumber
-    ? "https://wa.me/" + String(settings.whatsappNumber).replace(/\D/g, "")
-    : "";
+    whatsappLink;
 
   return (
     <>

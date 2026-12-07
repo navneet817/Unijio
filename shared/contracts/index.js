@@ -1,5 +1,31 @@
 import { z } from "zod";
 
+const indianNationalMobilePattern = /^[6-9][0-9]{9}$/;
+
+export const normalizeWhatsAppNumber = (value) => {
+  const digits = String(value ?? "").replace(/\D/g, "");
+  let nationalNumber = digits;
+
+  if (digits.startsWith("0091") && digits.length === 14)
+    nationalNumber = digits.slice(4);
+  else if (digits.startsWith("91") && digits.length === 12)
+    nationalNumber = digits.slice(2);
+  else if (digits.startsWith("0") && digits.length === 11)
+    nationalNumber = digits.slice(1);
+
+  return indianNationalMobilePattern.test(nationalNumber)
+    ? `91${nationalNumber}`
+    : "";
+};
+
+export const isValidWhatsAppNumber = (value) =>
+  !String(value ?? "").trim() || Boolean(normalizeWhatsAppNumber(value));
+
+export const getWhatsAppUrl = (value) => {
+  const number = normalizeWhatsAppNumber(value);
+  return number ? `https://wa.me/${number}` : "";
+};
+
 const indianMobile = z
   .string()
   .trim()

@@ -6,6 +6,7 @@ import {
   MessageCircle,
   Phone,
 } from "lucide-react";
+import { getWhatsAppUrl } from "@unijio/contracts";
 import { Link } from "react-router-dom";
 import { services } from "../../data/services.js";
 import { usePublicSettings } from "../../hooks/usePublicSettings.js";
@@ -40,9 +41,7 @@ const socialLabels = {
 
 export default function Footer() {
   const settings = usePublicSettings();
-  const whatsappLink = settings.whatsappNumber
-    ? `https://wa.me/${String(settings.whatsappNumber).replace(/\D/g, "")}`
-    : "";
+  const whatsappLink = getWhatsAppUrl(settings.whatsappNumber);
   const phoneNumber = String(settings.businessPhone || "").replace(/[^\d+]/g, "");
   const socials = Object.entries(settings.socialLinks || {});
   const name = settings.businessName || "Unijio";

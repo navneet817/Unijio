@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { z } from "zod";
+import { isValidWhatsAppNumber } from "@unijio/contracts";
 import { WebsiteSettings } from "../models.js";
 import { requireAuth, requireRoles } from "../middleware/auth.js";
 import { nextError } from "../utils/errors.js";
@@ -23,7 +24,14 @@ router.patch(
           businessName: z.string().max(120).optional(),
           businessEmail: z.string().email().optional().or(z.literal("")),
           businessPhone: z.string().max(30).optional(),
-          whatsappNumber: z.string().max(30).optional(),
+          whatsappNumber: z
+            .string()
+            .trim()
+            .max(30)
+            .optional()
+            .refine(isValidWhatsAppNumber, {
+              message: "Enter a valid 10-digit Indian WhatsApp number, optionally with +91.",
+            }),
           address: z.string().max(500).optional(),
           socialLinks: z.record(z.string().url()).optional(),
         })

@@ -1,16 +1,17 @@
 import { Mail, Phone } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
+import { getWhatsAppUrl } from "@unijio/contracts";
 import { usePublicSettings } from "../../hooks/usePublicSettings.js";
 
 export default function FloatingContactActions() {
   const settings = usePublicSettings();
-  const whatsappNumber = String(settings.whatsappNumber || "").replace(/\D/g, "");
+  const whatsappUrl = getWhatsAppUrl(settings.whatsappNumber);
   const phoneNumber = String(settings.businessPhone || "").replace(/[^\d+]/g, "");
   const email = String(settings.businessEmail || "").trim();
   const actions = [
     {
       label: "WhatsApp",
-      href: whatsappNumber ? `https://wa.me/${whatsappNumber}` : "",
+      href: whatsappUrl,
       icon: FaWhatsapp,
       className: "floating-contact-actions__link--whatsapp",
       newTab: true,
